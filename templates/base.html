@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kudos · Team board</title>
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+{% macro token() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+<header>
+<a class="brand" href="/">✳ Kudos</a>
+{% if g.user %}
+<nav>
+<span>{{ g.user.name }}</span>
+{% if g.user.role=='admin' %}<a href="/moderation">Review posts</a>{% endif %}
+<form method="post" action="/logout">{{ token() }}<button class="quiet">Sign out</button></form>
+</nav>
+{% endif %}
+</header>
+<main>{% block content %}{% endblock %}</main>
+</html>

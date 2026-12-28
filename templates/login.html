@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="single">
+<small>TEAM PORTAL</small>
+<h1>Welcome back.</h1>
+<form method="post">
+{{ token() }}
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<button>Sign in →</button>
+</form>
+</div>
+{% endblock %}
