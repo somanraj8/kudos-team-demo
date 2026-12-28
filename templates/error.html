@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="single" role="alert">
+<h1>Something went wrong.</h1>
+<p>{{ detail }}</p>
+<a href="{{ '/moderation' if request.endpoint=='moderate' and g.user and g.user.role=='admin' else '/' if g.user else '/login' }}">Go back</a>
+</div>
+{% endblock %}
